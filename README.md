@@ -1,4 +1,62 @@
-# Assignment 4: Express and REST APIs
+## App Description
+
+This is a full-stack blog application where users can create, read, update, and delete blog posts. The backend is built with Express and MongoDB, providing a REST API for all CRUD operations. The frontend is built with Vue, TypeScript, and Vite, displaying a gallery of blog posts with tag filtering and full post detail views.
+
+Users can:
+
+- Create blog posts with a title, text, image URL, and tags
+- View a gallery of all blog posts
+- Filter posts by tag
+- Click a post to view the full details
+- Edit and delete existing posts
+
+## Running Locally
+
+### Backend (Port 3000)
+
+The backend lives in a separate repository (https://github.com/Harvard-CSCIE31-Classroom/assignment-rest-apis-jennyrowlett). To run it locally:
+
+1. Clone the backend repo folder and navigate to it
+2. Install dependencies
+   ```
+   npm install
+   ```
+3. Create a `.env` file in the root of the backend project with:
+   ```
+   MONGODB_URI=your-mongodb-connection-string
+   PORT=3000
+   ```
+4. Start the backend server
+   ```
+   npm start
+   ```
+5. The API will be available at `http://localhost:3000`
+
+---
+
+### Frontend (Port 5175)
+
+From this project folder:
+
+1. Install dependencies
+   ```
+   npm install
+   ```
+2. Create a `.env` file in the root of this project with:
+   ```
+   VITE_API_URL=http://localhost:3000
+   ```
+3. Start the dev server
+   ```
+   npm run dev
+   ```
+4. Open `http://localhost:5175` in your browser
+
+## Render links
+
+- Vue: https://assignment-6-final-project-fullstack-app-rjax.onrender.com
+- Express: https://assignment-rest-apis-jennyrowlett.onrender.com
+>>>>>>> 3c8968c3275a5ffe1b63c7876596a8af826e9c47
 
 ## Overview
 
