@@ -1,108 +1,128 @@
-## App Description
+# Full-Stack Blog Application
 
-This is a full-stack blog application where users can create, read, update, and delete blog posts. The backend is built with Express and MongoDB, providing a REST API for all CRUD operations. The frontend is built with Vue, TypeScript, and Vite, displaying a gallery of blog posts with tag filtering and full post detail views.
+A full-stack blog application developed as part of my
+Harvard Extension School coursework. Users can create,
+view, edit, delete, and filter blog posts through a Vue
+frontend connected to an Express REST API and MongoDB database.
 
-Users can:
+## Features
 
-- Create blog posts with a title, text, image URL, and tags
-- View a gallery of all blog posts
+- Create blog posts with titles, text, images, and tags
+- Browse posts in a gallery view
 - Filter posts by tag
-- Click a post to view the full details
+- View individual posts through dynamic routes
 - Edit and delete existing posts
+- Persistent data storage with MongoDB
+- REST API supporting CRUD operations
+
+## Tech Stack
+
+| Component | Technologies |
+|-----------|-------------|
+| Frontend | Vue.js, TypeScript, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| API | REST |
+| Deployment | Render |
+
+## Architecture
+
+The frontend communicates with the Express backend through
+HTTP requests. The backend handles API requests and database
+operations using Mongoose.
+
+```text
+Vue / TypeScript Frontend
+           |
+        REST API
+           |
+     Express Backend
+           |
+        Mongoose
+           |
+        MongoDB
+```
+
+## Repository Structure
+
+```text
+blog-app/
+├── src/          # Vue frontend
+├── public/       # Static frontend assets
+├── backend/      # Express API and database integration
+├── package.json  # Frontend dependencies
+└── README.md
+```
 
 ## Running Locally
 
-### Backend (Port 3000)
+### Prerequisites
 
-The backend lives in a separate repository (https://github.com/Harvard-CSCIE31-Classroom/assignment-rest-apis-jennyrowlett). To run it locally:
+- Node.js and npm
+- MongoDB database
 
-1. Clone the backend repo folder and navigate to it
-2. Install dependencies
-   ```
-   npm install
-   ```
-3. Create a `.env` file in the root of the backend project with:
-   ```
-   MONGODB_URI=your-mongodb-connection-string
-   PORT=3000
-   ```
-4. Start the backend server
-   ```
-   npm start
-   ```
-5. The API will be available at `http://localhost:3000`
+### Clone the Repository
 
----
+```bash
+git clone https://github.com/jennyrowlett/blog-app.git
+cd blog-app
+```
 
-### Frontend (Port 5175)
+### Backend
 
-From this project folder:
+Navigate to the backend directory and install dependencies.
 
-1. Install dependencies
-   ```
-   npm install
-   ```
-2. Create a `.env` file in the root of this project with:
-   ```
-   VITE_API_URL=http://localhost:3000
-   ```
-3. Start the dev server
-   ```
-   npm run dev
-   ```
-4. Open `http://localhost:5175` in your browser
+```bash
+cd backend
+npm install
+```
 
-## Render links
+Create a `.env` file in the backend directory:
 
-- Vue: https://assignment-6-final-project-fullstack-app-rjax.onrender.com
-- Express: https://assignment-rest-apis-jennyrowlett.onrender.com
->>>>>>> 3c8968c3275a5ffe1b63c7876596a8af826e9c47
+```env
+MONGODB_URI=your_mongodb_connection_string
+PORT=3000
+```
 
-## Overview
+Start the backend server:
 
-This assignment is for you to modify your Express app from Assignment 3 to add a REST API that provides all four CRUD services. You will also deploy this updated version of your app to the web.
+```bash
+npm run start-dev
+```
 
-## Core Requirements
+The backend runs at `http://localhost:3000`.
 
-The core requirements for this assignment can be found in the Canvas assignment description. Please refer to that for the specific tasks you need to complete. The main focus of this assignment is to implement a REST API in your Express app, and to handle CORS and preflight requests appropriately. Also note the assignnment's requirement to submit documentation on your use of Copilot if you choose to use it. (see Canvas assignment description for details).
+### Frontend
 
-### Version control & documentation
+From the repository root, install frontend dependencies:
 
-- Start with the github repo provided in Github Classroom.
-- Copy your Express application from Assignment 3 into this new repo to use as a starting point for your work on this assignment. **Be sure not to copy the .git directory from your Assignment 3 repo**, as that will cause problems with the git history in this new repo. You can just copy the files and directories that make up your Express app (e.g., `app.js`, `views/`, `public/`, etc.) into this new repo.
-- Commit your code regularly with meaningful messages.
-- Include a short `README.md`(edit this one) describing:
-  - What the app does
-  - How to run it locally (`node server.js` or `npm start`)
-  - Your deployment link
+```bash
+npm install
+```
 
-### Deploy your app
+Create a `.env` file in the repository root:
 
-- Deploy to Render (recommended) or Digital Ocean.
-  - Refer to FTI's post in [Ed Discussion](https://edstem.org/us/courses/94002/discussion/7751223) for information on how to configure access to your github repo from Render. **It's no longer necessary to make a copy of your repo and manually add the teaching staff as collaborators to it.**
-- Dont forget to configure your environment variables in Render, and to whitelist your Render app's IP address in your MongoDB Atlas cluster settings to allow connections from your deployed app. .
-- Verify that visiting your public URL displays the dynamic info.
+```env
+VITE_API_URL=http://localhost:3000
+```
 
-# My Implementation
+Start the development server:
 
-### App description
+```bash
+npm run dev
+```
 
-- This application is a simple app where users can create, read, update and delete blog posts. It uses Express routing and views. It also makes use of MongoDB for data storage. It has a REST API that provides all four CRUD services.
-  Users can:
-  - Create and submit blog posts using an HTML form.
-  - Include a blog text, image url, and blog tags with each post.
-  - View a list of all blog posts.
-  - Click on the post title and view the full blog post.
-  - Edit and delete posts.
-  - Interact with the REST API to perform CRUD operations.
+Open the local URL displayed in the terminal.
 
-## How to Run
+## Deployment
 
-1. Install dependencies: `npm install`
-2. For production in Render, start the server with `npm start`.
-3. For development with automatic reload: `npm run start-dev`.
-4. Visit: `http://localhost:3000`
+The frontend and backend were deployed separately using Render.
 
-### Deployment link
+- [Frontend](https://assignment-6-final-project-fullstack-app-rjax.onrender.com)
+- [Backend](https://assignment-rest-apis-jennyrowlett.onrender.com)
 
-- https://assignment-rest-apis-jennyrowlett.onrender.com
+## Project Background
+
+I developed this application through Harvard Extension School
+to gain hands-on experience with full-stack development,
+REST API design, database integration, and cloud deployment.
