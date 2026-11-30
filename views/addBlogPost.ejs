@@ -1,0 +1,31 @@
+<div>
+  <h1>Add New Blog Post</h1>
+  <form class="blog-form" action="/blog-posts" method="POST">
+    <div class="form-group">
+      <label for="title">Blog Post Title:</label>
+      <input type="text" id="title" name="title" required />
+    </div>
+    <div class="form-group">
+      <label for="text">Text:</label>
+      <textarea id="text" name="text" rows="4" cols="50" required>
+Add your blog post text here</textarea
+      >
+    </div>
+    <div class="form-group">
+      <label for="imageUrl">Image URL:</label>
+      <input type="text" id="imageUrl" name="imageUrl" />
+    </div>
+    <div class="form-group">
+      <label for="tags">Tags:</label>
+      <input
+        type="text"
+        id="tags"
+        name="tags"
+        placeholder="e.g. travel, food, tech"
+      />
+      <small>Separate tags with commas</small>
+    </div>
+    <br />
+    <button type="submit">Add Post</button>
+  </form>
+</div>

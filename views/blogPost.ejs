@@ -1,0 +1,50 @@
+<%- include('header', { title: title }) %>
+    <div class="page-content">  
+        <% if (blogPost) { %>
+        <div class="blogPost-item">
+            <h1><%= title %></h1>
+
+            <% if (blogPost.imageUrl) { %>
+            <img src="<%= blogPost.imageUrl %>" alt="<%= title %>">
+            <% } %>
+
+            <% if (blogPost.text) { %>
+            <p class="blogPost-text"><%= blogPost.text %></p>
+            <% } %>
+
+            <% if (blogPost.tags && blogPost.tags.length > 0) { %>
+            <div class="blogPost-tags">
+                <% blogPost.tags.forEach(tag => { %>
+                <span class="tag"><%= tag %></span>
+                <% }) %>
+            </div>
+            <% } %>
+            
+            <% if (blogPost.createdAt) { %>
+            <p>Date Posted: <%= blogPost.createdAt %></p>
+            <% } %>
+
+            <% if (blogPost.wordCount) { %>
+            <p class="blogPost-wordcount">Word count: <%= blogPost.wordCount %></p>
+            <% } %>
+
+            <p class="blogPost-id">Post ID: <%= blogPost.id %></p>
+        </div>
+        <% } else { %>
+        <p>Blog post not found.</p>
+        <% } %>
+
+                <p>
+                <a href="/blog-posts/<%= blogPost.id %>/edit" class="edit-link">Edit Post</a>
+                </p>
+
+                <form action="/blog-posts/<%= blogPost.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+                    <button type="submit" class="delete-button">Delete Post</button>
+                </form>
+
+                <p>
+                <a href="/" class="back-link">Back to home</a>
+                </p>
+    </div>
+</body>
+</html>

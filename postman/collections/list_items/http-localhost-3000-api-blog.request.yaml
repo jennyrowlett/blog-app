@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:3000/api/blog
+url: http://localhost:3000/api/blog/69c1fc67e47a21a111ab892f
+method: GET
+body:
+  type: formdata
+  content: []
+order: 1775701300495

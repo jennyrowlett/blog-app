@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog API Test Client</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      .section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #ccc;
+      }
+      button {
+        margin: 5px;
+        padding: 10px;
+      }
+      input,
+      textarea {
+        display: block;
+        margin: 5px 0;
+        width: 100%;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 10px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Blog API Test Client</h1>
+
+    <div class="section">
+      <h2>Get All Blogs</h2>
+      <button onclick="getAllBlogs()">Get All Blogs</button>
+      <pre id="allBlogsResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Get Blog by ID</h2>
+      <input type="text" id="blogId" placeholder="Enter Blog ID" />
+      <button onclick="getBlogById()">Get Blog</button>
+      <pre id="blogResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Create New Blog</h2>
+      <input type="text" id="title" placeholder="Title" />
+      <textarea id="text" placeholder="Blog text"></textarea>
+      <input type="text" id="imageUrl" placeholder="Image URL" />
+      <input type="text" id="tags" placeholder="Tags (comma separated)" />
+      <button onclick="createBlog()">Create Blog</button>
+      <pre id="createResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Update Blog</h2>
+      <input type="text" id="updateId" placeholder="Blog ID to update" />
+      <input type="text" id="updateTitle" placeholder="New Title" />
+      <textarea id="updateText" placeholder="New Blog text"></textarea>
+      <input type="text" id="updateImageUrl" placeholder="New Image URL" />
+      <input
+        type="text"
+        id="updateTags"
+        placeholder="New Tags (comma separated)"
+      />
+      <button onclick="updateBlog()">Update Blog</button>
+      <pre id="updateResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Delete Blog</h2>
+      <input type="text" id="deleteId" placeholder="Blog ID to delete" />
+      <button onclick="deleteBlog()">Delete Blog</button>
+      <pre id="deleteResult"></pre>
+    </div>
+
+    <script>
+      const API_BASE = "/api/blog";
+
+      async function makeRequest(url, options = {}) {
+        try {
+          const response = await fetch(url, {
+            headers: {
+              "Content-Type": "application/json",
+              ...options.headers,
+            },
+            ...options,
+          });
+          const data = await response.json();
+          return { status: response.status, data };
+        } catch (error) {
+          return { error: error.message };
+        }
+      }
+
+      async function getAllBlogs() {
+        const result = await makeRequest(API_BASE);
+        document.getElementById("allBlogsResult").textContent = JSON.stringify(
+          result,
+          null,
+          2,
+        );
+      }
+
+      async function getBlogById() {
+        const id = document.getElementById("blogId").value;
+        const result = await makeRequest(`${API_BASE}/${id}`);
+        document.getElementById("blogResult").textContent = JSON.stringify(
+          result,
+          null,
+          2,
+        );
+      }
+
+      async function createBlog() {
+        const blogData = {
+          title: document.getElementById("title").value,
+          text: document.getElementById("text").value,
+          imageUrl: document.getElementById("imageUrl").value,
+          tags: document.getElementById("tags").value,
+        };
+        const result = await makeRequest(API_BASE, {
+          method: "POST",
+          body: JSON.stringify(blogData),
+        });
+        document.getElementById("createResult").textContent = JSON.stringify(
+          result,
+          null,
+          2,
+        );
+      }
+
+      async function updateBlog() {
+        const id = document.getElementById("updateId").value;
+        const blogData = {
+          title: document.getElementById("updateTitle").value,
+          text: document.getElementById("updateText").value,
+          imageUrl: document.getElementById("updateImageUrl").value,
+          tags: document.getElementById("updateTags").value,
+        };
+        const result = await makeRequest(`${API_BASE}/${id}`, {
+          method: "PUT",
+          body: JSON.stringify(blogData),
+        });
+        document.getElementById("updateResult").textContent = JSON.stringify(
+          result,
+          null,
+          2,
+        );
+      }
+
+      async function deleteBlog() {
+        const id = document.getElementById("deleteId").value;
+        const result = await makeRequest(`${API_BASE}/${id}`, {
+          method: "DELETE",
+        });
+        document.getElementById("deleteResult").textContent = JSON.stringify(
+          result,
+          null,
+          2,
+        );
+      }
+    </script>
+  </body>
+</html>

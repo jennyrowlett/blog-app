@@ -1,0 +1,17 @@
+<%- include('header', { title: title }) %>
+  <div class="page-content">  
+    <h1><%= title %></h1>
+    <p>Click on a title to view the blog post</p>
+    <ul class="blog-list">
+      <% blogPosts.forEach(blogPost => { %>
+        <li>
+          <a href="/blog-posts/<%= blogPost.id %>"><%= blogPost.title %></a>
+        </li>
+      <% }) %>
+    </ul>
+    <div>
+      <%- include('addBlogPost') %>
+    </div>
+  </div>
+</body>
+</html>
