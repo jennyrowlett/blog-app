@@ -1,5 +1,3 @@
-# Assignment 6: Completing Your FullStack App and Deployment
-
 ## App Description
 
 This is a full-stack blog application where users can create, read, update, and delete blog posts. The backend is built with Express and MongoDB, providing a REST API for all CRUD operations. The frontend is built with Vue, TypeScript, and Vite, displaying a gallery of blog posts with tag filtering and full post detail views.
